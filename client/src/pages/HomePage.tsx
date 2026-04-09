@@ -215,7 +215,7 @@ const HomePage = () => {
                     <span className="font-semibold text-gray-500 dark:text-zinc-400">Nishit Singhal</span>
                 </span>
                 <a
-                    href="https://www.linkedin.com/in/ojas-gupta-aa6443206/"
+                    href="https://www.linkedin.com/in/nishit-singhal-b49512287/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="ml-1.5 text-gray-400 dark:text-zinc-500 hover:text-[#0A66C2] dark:hover:text-[#0A66C2] transition-colors duration-300"
