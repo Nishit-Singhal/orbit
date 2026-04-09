@@ -1,0 +1,238 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 220 14% 10%;
+
+    --primary: 160 84% 39%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 13% 95%;
+    --secondary-foreground: 220 14% 10%;
+
+    --accent: 220 13% 91%;
+    --accent-foreground: 220 14% 10%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 95%;
+    --ring: 160 84% 39% / 0.3;
+
+    --radius: 1.5rem;
+  }
+
+  body {
+    @apply bg-[#f7f8fa] dark:bg-[#08080c] text-gray-900 dark:text-white antialiased selection:bg-emerald-500/20 selection:text-emerald-900;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: -0.03em;
+  }
+
+  /* Thin scrollbar — light theme */
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+
+  .custom-scrollbar:hover {
+    scrollbar-color: rgba(0, 0, 0, 0.08) transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 3px;
+  }
+
+  .custom-scrollbar:hover::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.08);
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.15);
+  }
+}
+
+@layer components {
+
+  /* Light-mode background system */
+  .premium-bg {
+    background-color: #f7f8fa;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 10% 0%, rgba(16, 185, 129, 0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 60% at 90% 100%, rgba(6, 182, 212, 0.04) 0%, transparent 50%),
+      radial-gradient(ellipse 50% 80% at 50% 40%, rgba(16, 185, 129, 0.02) 0%, transparent 70%);
+    background-size: 100% 100%, 100% 100%, 100% 100%;
+    background-repeat: no-repeat;
+  }
+
+  .glass-panel {
+    @apply bg-white/80 backdrop-blur-md border border-gray-200/60;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.03);
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .dark .glass-panel {
+    @apply bg-[#0a0a0f]/80 border-white/[0.04];
+  }
+
+  .glass-input {
+    @apply w-full bg-gray-50 border border-gray-200 rounded-2xl px-5 py-4 text-sm text-gray-900 placeholder-gray-400 outline-none focus:bg-white focus:border-emerald-500/50 focus:ring-4 focus:ring-emerald-500/10 transition-all duration-300;
+    caret-color: theme(colors.emerald.500);
+  }
+
+  .dark .glass-input {
+    @apply bg-white/[0.03] border-white/[0.06] text-white focus:bg-white/[0.05];
+  }
+
+  .glass-input:-webkit-autofill,
+  .glass-input:-webkit-autofill:hover,
+  .glass-input:-webkit-autofill:focus {
+    -webkit-text-fill-color: currentcolor;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  .premium-card {
+    @apply bg-white border border-gray-200/60 rounded-[2rem] p-8 hover:shadow-lg transition-all duration-500;
+  }
+
+  .dark .premium-card {
+    @apply bg-[#0a0a0f] border-white/[0.08];
+  }
+
+  .dark .premium-card:hover {
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  }
+
+  .btn-primary {
+    @apply bg-emerald-500 text-white font-bold px-8 py-4 rounded-2xl transition-all duration-300 hover:bg-emerald-600 active:scale-95;
+
+    &:hover {
+      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.25);
+    }
+  }
+
+  .btn-secondary {
+    @apply bg-gray-100 text-gray-700 font-semibold px-8 py-4 rounded-2xl border border-gray-200 hover:bg-gray-200 transition-all duration-300 active:scale-95;
+  }
+
+  .dark .btn-secondary {
+    @apply bg-white/[0.03] text-zinc-400 border-white/[0.05] hover:bg-white/[0.06];
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-br from-gray-900 dark:from-white via-gray-800 dark:via-zinc-300 to-emerald-600 dark:to-emerald-500;
+  }
+}
+
+/* Global scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-200 dark:bg-white/10 rounded-full hover:bg-emerald-400/30 transition-colors;
+}
+
+/* Animations */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-15px) rotate(0.5deg);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.animate-float {
+  animation: float 8s ease-in-out infinite;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes arrowNudge {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+.animate-arrow-nudge {
+  animation: arrowNudge 1.5s ease-in-out infinite;
+}
